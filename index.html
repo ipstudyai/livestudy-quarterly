@@ -65,6 +65,7 @@ h1{font-size:clamp(33px,4.6vw,52px);font-weight:900;line-height:1.15;text-wrap:b
 .cov{background:var(--tint)}
 .cov dl{margin:22px 0 0;display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .cov dt{font-weight:700;font-size:18px}
+.cov dt span{margin-left:10px;font-size:15px;font-weight:500;color:var(--red);white-space:nowrap}
 .cov dd{margin:2px 0 0;color:var(--soft)}
 </style>
 <section class="band cov"><div class="in">
@@ -387,7 +388,7 @@ const start=d=>{
   $('find').value=S.q;$('showsum').checked=S.sum;
   drawMx();drawList();show();
 };
-$('cov').innerHTML=Object.values(C).map(([n,d])=>`<div><dt>${n}</dt><dd>${d}</dd></div>`).join('');
+$('cov').innerHTML=Object.entries(C).map(([k,[n,d]])=>`<div><dt>${n}<span>歷年共 ${cnt(k,0)} 篇</span></dt><dd>${d}</dd></div>`).join('');
 $('mx').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const c=b.dataset.c,y=+b.dataset.y,same=S.cat===c&&S.year===y;
